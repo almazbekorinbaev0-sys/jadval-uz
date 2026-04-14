@@ -1,0 +1,26 @@
+# Backend
+__pycache__/
+*.pyc
+venv/
+.env
+db.sqlite3
+*.log
+*.pyc
+.DS_Store
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.vite/
+frontend/.cache/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Windows
+Thumbs.db
+Desktop.ini

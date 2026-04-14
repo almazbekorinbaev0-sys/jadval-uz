@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import Subject, Teacher, Group, Classroom, TeacherSubject, GroupSubject
+from .models import Subject, Teacher, Group, Classroom, TeacherSubject, GroupSubject, Schedule
 
 class SubjectSerializer(serializers.ModelSerializer):
     class Meta:
@@ -38,3 +38,14 @@ class GroupSubjectSerializer(serializers.ModelSerializer):
     class Meta:
         model = GroupSubject
         fields = ['id', 'group', 'subject', 'group_name', 'subject_name']
+
+class ScheduleSerializer(serializers.ModelSerializer):
+    subject_name = serializers.ReadOnlyField(source='subject.name')
+    teacher_name = serializers.ReadOnlyField(source='teacher.full_name')
+    classroom_number = serializers.ReadOnlyField(source='classroom.number')
+    
+    class Meta:
+        model = Schedule
+        fields = ['id', 'group', 'week_number', 'day_of_week', 'par_number', 
+                  'subject', 'subject_name', 'teacher', 'teacher_name', 
+                  'classroom', 'classroom_number', 'lesson_type']
